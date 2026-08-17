@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Custom Scrollbars ─── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,206,251,0.5); }
+
+/* ─── Shimmer button animation ─── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  animation: shimmer 1.5s linear infinite;
+  background-size: 200% 100%;
+}
+
+/* ─── Scanner laser sweep ─── */
+@keyframes laserSweep {
+  0%, 100% { top: 0%; opacity: 0.5; }
+  50% { top: 100%; opacity: 1; }
+}
+.animate-laser { animation: laserSweep 6s ease-in-out infinite; }
+
+/* ─── Floating glow pulse ─── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+.animate-glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+/* ─── Light Mode ─── */
+.light {
+  --bg: #F8FAFC;
+  --text: #111827;
+  --muted: rgba(17,24,39,0.6);
+  --border: rgba(0,0,0,0.1);
+}
+
+/* Range slider thumb styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #64CEFB;
+  cursor: pointer;
+  border: 2px solid #000;
+  box-shadow: 0 0 8px rgba(100,206,251,0.6);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ─── Selection highlight ─── */
+::selection { background: #64CEFB; color: #000; }
